@@ -40,6 +40,7 @@ import { VscAzure } from 'react-icons/vsc';
 
 import ContactDialog from './components/ContactDialog';
 import Develop from './components/Develop';
+import GlassLink from './components/GlassLink';
 
 // A tool shown with its real icon. `color` is the brand colour; omit it for
 // brands whose mark is black so it follows the text colour in both themes.
@@ -113,16 +114,69 @@ function ToolChips({ tools }: { tools: Tool[] }) {
 export default function Home() {
     const t = useTranslations('HomePage');
 
-    const services: { key: string; tools: Tool[] }[] = [
-        { key: 'design', tools: [T.bpmn, T.git] },
-        { key: 'build', tools: [T.react, T.next, T.nest, T.flutter] },
-        { key: 'xr', tools: [T.unity, T.blender, T.quest] },
-        { key: 'ai', tools: [T.python, T.gemini, T.godot, T.gcloud] },
+    const services = ['ai', 'build', 'design', 'ops', 'xr', 'docs'] as const;
+
+    // The figures of the first screen, left to right.
+    const lineup: {
+        key: 'secai' | 'me' | 'tandem' | 'crai';
+        href?: string;
+        picture: React.ReactNode;
+    }[] = [
         {
-            key: 'ops',
-            tools: [T.docker, T.k8s, T.gitlab, T.github, T.vercel, T.nginx],
+            key: 'secai',
+            href: '#secai',
+            picture: (
+                <Image
+                    src="/images/heatingApp.png"
+                    alt=""
+                    width={451}
+                    height={945}
+                    priority
+                    sizes="(min-width: 1024px) 240px, 130px"
+                />
+            ),
         },
-        { key: 'docs', tools: [] },
+        {
+            key: 'me',
+            picture: (
+                <Image
+                    src="/images/Marlon.png"
+                    alt={t('hero.imageAlt')}
+                    width={562}
+                    height={1720}
+                    priority
+                    sizes="(min-width: 1024px) 190px, 100px"
+                />
+            ),
+        },
+        {
+            key: 'tandem',
+            href: '#tandem',
+            picture: (
+                <Image
+                    src="/images/readingTandemCropped.png"
+                    alt=""
+                    width={1316}
+                    height={1253}
+                    priority
+                    sizes="(min-width: 1024px) 440px, 240px"
+                />
+            ),
+        },
+        {
+            key: 'crai',
+            href: '#crai',
+            picture: (
+                <span className="lineup-card">
+                    <Image
+                        src="/images/crai-logo-blau-pink.svg"
+                        alt=""
+                        width={320}
+                        height={160}
+                    />
+                </span>
+            ),
+        },
     ];
 
     const featured: {
@@ -159,11 +213,11 @@ export default function Home() {
             tools: [T.unity, T.blender, T.python, T.gcloud, T.quest],
             visual: (
                 <Image
-                    src="/images/readingTandemMain.png"
+                    src="/images/readingTandemCropped.png"
                     alt={t('featured.tandem.imageAlt')}
                     fill
                     sizes="(min-width: 1024px) 640px, 100vw"
-                    className="object-cover object-[50%_40%]"
+                    className="object-cover"
                 />
             ),
         },
@@ -186,7 +240,6 @@ export default function Home() {
 
     const projects: { key: string; year?: string; tools: Tool[] }[] = [
         { key: 'godot', year: '2026', tools: [T.godot, T.python] },
-        { key: 'tandem', year: '2024', tools: [T.unity, T.quest] },
         { key: 'video', year: '2024', tools: [T.python, T.gemini] },
         { key: 'dashboard', year: '2024', tools: [T.react] },
         { key: 'circularity', year: '2023–24', tools: [T.react] },
@@ -285,140 +338,100 @@ export default function Home() {
 
     return (
         <>
-            {/* Hero */}
-            <section className="wrap grid min-h-[calc(100svh-4rem)] grid-cols-1 content-center gap-10 py-10 lg:grid-cols-12 lg:gap-6 lg:py-12">
-                <div className="flex flex-col justify-center lg:col-span-5 lg:pr-4">
-                    <h1
-                        className="display enter"
-                        style={{ '--i': 0 } as React.CSSProperties}
-                    >
-                        {t('hero.title')}
-                    </h1>
-                    <p
-                        className="lead enter mt-6 max-w-[42ch]"
-                        style={{ '--i': 1 } as React.CSSProperties}
-                    >
-                        {t('hero.lead')}
-                    </p>
-                    <div
-                        className="enter mt-8 flex flex-col gap-3 xs:flex-row xs:flex-wrap"
-                        style={{ '--i': 2 } as React.CSSProperties}
-                    >
-                        <ContactDialog
-                            triggerClassName="btn btn-primary"
-                            trigger={
-                                <>
-                                    {t('hero.contact')}
-                                    <ArrowRight
-                                        size={18}
-                                        className="btn-arrow"
-                                        aria-hidden
-                                    />
-                                </>
-                            }
-                        />
-                        <a
-                            href="/marlon-werth-cv.pdf"
-                            download="Marlon_Werth_CV.pdf"
-                            className="btn btn-secondary"
-                        >
-                            <Download size={17} aria-hidden />
-                            {t('hero.cv')}
-                        </a>
+            {/* Hero: Marlon and his projects, standing on one floor */}
+            <section className="overflow-clip bg-sky text-on-sky lg:flex lg:min-h-svh lg:flex-col">
+                <div className="wrap grid gap-5 pt-24 lg:grid-cols-12 lg:items-end lg:gap-6 lg:pt-28">
+                    <h1 className="display lg:col-span-8">{t('hero.title')}</h1>
+                    <div className="lg:col-span-4">
+                        <p className="max-w-[42ch] text-left text-[1.0625rem] text-pretty hyphens-none text-on-sky/85 lg:text-lg">
+                            {t('hero.lead')}
+                        </p>
+                        <div className="mt-6 flex flex-wrap gap-2">
+                            <GlassLink
+                                href="#work"
+                                material="tinted"
+                                className="bg-ink text-bg"
+                            >
+                                {t('hero.work')}
+                            </GlassLink>
+                            <GlassLink
+                                href="/marlon-werth-cv.pdf"
+                                download="Marlon_Werth_CV.pdf"
+                                icon={<Download aria-hidden />}
+                                iconPosition="start"
+                            >
+                                {t('hero.cv')}
+                            </GlassLink>
+                        </div>
                     </div>
                 </div>
 
-                <div className="enter-panel relative h-[min(72vw,420px)] overflow-hidden rounded-panel bg-ice sm:h-[460px] lg:col-span-6 lg:col-start-7 lg:h-[min(716px,calc(100svh-7rem))]">
-                    <Image
-                        src="/images/Marlon.png"
-                        alt={t('hero.imageAlt')}
-                        width={562}
-                        height={1720}
-                        priority
-                        sizes="(min-width: 1024px) 360px, 60vw"
-                        className="absolute top-[7%] left-1/2 h-[230%] w-auto max-w-none -translate-x-1/2 lg:left-[58%] lg:h-[160%]"
-                    />
-                    <div className="absolute bottom-4 left-4 flex max-w-[calc(100%-2rem)] items-center gap-3 rounded-2xl bg-bg px-4 py-3 ring-1 ring-line sm:bottom-6 sm:left-6">
-                        <span
-                            aria-hidden
-                            className="breathe size-2.5 shrink-0 rounded-full bg-ice-ink"
-                        />
-                        <span className="text-sm leading-tight">
-                            <span className="block text-muted">
-                                {t('hero.nowLabel')}
-                            </span>
-                            <span className="font-semibold">
-                                {t('hero.nowValue')}
-                            </span>
-                        </span>
-                    </div>
+                <div className="lineup mt-8 lg:mt-auto lg:pt-10">
+                    <ul className="wrap">
+                        {lineup.map(({ key, href, picture }, i) => {
+                            const figure = (
+                                <>
+                                    {picture}
+                                    <span className="lineup-caption">
+                                        {t(`hero.lineup.${key}`)}
+                                    </span>
+                                </>
+                            );
+                            return (
+                                <li
+                                    key={key}
+                                    data-figure={key}
+                                    className="arrive"
+                                    style={{ '--i': i } as React.CSSProperties}
+                                >
+                                    {href ? (
+                                        <a href={href}>{figure}</a>
+                                    ) : (
+                                        figure
+                                    )}
+                                </li>
+                            );
+                        })}
+                    </ul>
                 </div>
             </section>
 
-            {/* Services */}
-            <section
-                id="services"
-                className="border-t border-line bg-surface py-20 md:py-28"
-            >
-                <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-6">
-                    <div className="lg:col-span-4">
-                        <div className="lg:sticky lg:top-28">
-                            <h2 className="h2">{t('services.title')}</h2>
-                            <p className="lead mt-5 max-w-[38ch]">
-                                {t('services.intro')}
-                            </p>
-                        </div>
-                    </div>
-                    <ol className="lg:col-span-7 lg:col-start-6">
-                        {services.map(({ key, tools }) => (
-                            <li
+            {/* What the job ads ask for, each with the project that shows it */}
+            <section className="py-20 md:py-28">
+                <div className="wrap">
+                    <h2 className="h2 max-w-[18ch]">{t('proof.title')}</h2>
+                    <dl className="mt-10 md:mt-14">
+                        {(
+                            ['ai', 'stack', 'ops', 'agents', 'people'] as const
+                        ).map((key) => (
+                            <div
                                 key={key}
-                                className="grid gap-3 border-t border-line py-7 first:border-t-0 first:pt-0 sm:grid-cols-[minmax(0,14rem)_1fr] sm:gap-8"
+                                className="grid gap-2 border-t border-line py-7 md:grid-cols-12 md:gap-6"
                             >
-                                <h3 className="h3">
-                                    {t(`services.${key}.title`)}
-                                </h3>
-                                <div>
-                                    <p className="max-w-[60ch] text-muted">
-                                        {t(`services.${key}.body`)}
-                                    </p>
-                                    {tools.length > 0 && (
-                                        <ul
-                                            className="mt-4 flex gap-3"
-                                            aria-label="Tools"
-                                        >
-                                            {tools.map((tool) => (
-                                                <li
-                                                    key={tool.name}
-                                                    title={tool.name}
-                                                    className="grid size-9 place-items-center rounded-full bg-bg ring-1 ring-line"
-                                                >
-                                                    <ToolIcon
-                                                        tool={tool}
-                                                        size={17}
-                                                    />
-                                                    <span className="sr-only">
-                                                        {tool.name}
-                                                    </span>
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    )}
-                                </div>
-                            </li>
+                                <dt className="h3 md:col-span-5">
+                                    {t(`proof.${key}.need`)}
+                                </dt>
+                                <dd className="max-w-[62ch] text-muted md:col-span-7">
+                                    <strong className="font-semibold text-ink">
+                                        {t(`proof.${key}.where`)}
+                                    </strong>{' '}
+                                    {t(`proof.${key}.what`)}
+                                </dd>
+                            </div>
                         ))}
-                    </ol>
+                    </dl>
                 </div>
             </section>
 
             {/* Featured work */}
-            <section id="work" className="py-20 md:py-28">
+            <section id="work" className="border-t border-line py-20 md:py-28">
                 <div className="wrap">
                     <h2 className="h2">{t('featured.title')}</h2>
                     <div className="mt-12 flex flex-col gap-20 md:mt-16 md:gap-28">
                         {featured.map(({ key, tools, links, visual }, i) => (
                             <article
                                 key={key}
+                                id={key}
                                 className="grid items-center gap-8 lg:grid-cols-12 lg:gap-6"
                             >
                                 <div
@@ -537,6 +550,37 @@ export default function Home() {
                 </div>
             </section>
 
+            {/* Services */}
+            <section id="services" className="py-20 md:py-28">
+                <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-6">
+                    <div className="lg:col-span-4">
+                        <div className="lg:sticky lg:top-28">
+                            <h2 className="h2">{t('services.title')}</h2>
+                            <p className="lead mt-5 max-w-[38ch]">
+                                {t('services.intro')}
+                            </p>
+                        </div>
+                    </div>
+                    <ol className="lg:col-span-7 lg:col-start-6">
+                        {services.map((key) => (
+                            <li
+                                key={key}
+                                className="grid gap-3 border-t border-line py-7 first:border-t-0 first:pt-0 sm:grid-cols-[minmax(0,14rem)_1fr] sm:gap-8"
+                            >
+                                <h3 className="h3">
+                                    {t(`services.${key}.title`)}
+                                </h3>
+                                <div>
+                                    <p className="max-w-[60ch] text-muted">
+                                        {t(`services.${key}.body`)}
+                                    </p>
+                                </div>
+                            </li>
+                        ))}
+                    </ol>
+                </div>
+            </section>
+
             {/* Background */}
             <section id="background" className="py-20 md:py-28">
                 <div className="wrap">
@@ -588,6 +632,23 @@ export default function Home() {
                             </div>
                         ))}
                     </div>
+                    <h3 className="mt-12 text-sm font-semibold text-muted">
+                        {t('background.languages')}
+                    </h3>
+                    <ul className="mt-3 flex flex-wrap gap-x-10 gap-y-3">
+                        {(['german', 'english', 'spanish'] as const).map(
+                            (key) => (
+                                <li key={key}>
+                                    <span className="font-semibold">
+                                        {t(`background.${key}.name`)}
+                                    </span>{' '}
+                                    <span className="text-muted">
+                                        {t(`background.${key}.level`)}
+                                    </span>
+                                </li>
+                            )
+                        )}
+                    </ul>
                 </div>
             </section>
 
@@ -646,18 +707,11 @@ export default function Home() {
                         </p>
                         <div className="mt-9">
                             <ContactDialog
-                                triggerClassName="btn bg-on-ice text-ice hover:bg-[#16344f]"
-                                trigger={
-                                    <>
-                                        {t('close.button')}
-                                        <ArrowRight
-                                            size={18}
-                                            className="btn-arrow"
-                                            aria-hidden
-                                        />
-                                    </>
-                                }
-                            />
+                                icon={<ArrowRight aria-hidden />}
+                                className="bg-on-ice! text-ice!"
+                            >
+                                {t('close.button')}
+                            </ContactDialog>
                         </div>
                     </div>
                 </div>

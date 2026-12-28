@@ -47,12 +47,12 @@ export default async function RootLayout({
             <head>
                 <meta
                     name="theme-color"
-                    content="#ffffff"
+                    content="#cbe8ff"
                     media="(prefers-color-scheme: light)"
                 />
                 <meta
                     name="theme-color"
-                    content="#0f1110"
+                    content="#14344d"
                     media="(prefers-color-scheme: dark)"
                 />
             </head>

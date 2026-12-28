@@ -40,8 +40,9 @@ CI (`.github/workflows/ci.yml`) runs on pushes to `main` and on PRs: lint, typec
 ## Architecture
 
 - **Single page.** Almost all content is in `src/app/page.tsx` (`Home`), built from components in `src/app/components/`. Other routes: `src/app/impressum/page.tsx` (legal notice) and `src/app/api/contact/route.ts` (POST endpoint for the contact form).
-- `src/app/layout.tsx` wraps every page in `ThemeProvider` (next-themes, `class` on `<html>`, storage key `theme`), `NextIntlClientProvider`, `Navbar` (sticky header with language and theme controls) and `Footer`.
+- `src/app/layout.tsx` wraps every page in `ThemeProvider` (next-themes, `class` on `<html>`, storage key `theme`), `NextIntlClientProvider`, `Navbar` (floating glass controls: section links, language, theme, contact; the name scrolls away with the page) and `Footer`.
 - Visual system: tokens in `src/app/globals.css`, documented in `DESIGN.md`; product context in `PRODUCT.md`. Motion respects `prefers-reduced-motion`.
+- Liquid glass is only on navigation and controls. The files in `src/components/liquid-glass/` are copied byte for byte from `bilalgursen/liquid-glass` (`64e8148`): never edit, lint or format them. Use them through `GlassLink`, `ContactDialog` and `Navbar`. `src/lib/softwareWebgl.ts` keeps their CSS look on machines without a GPU, where compiling the shaders freezes the page. Headless Chrome has no GPU either, so screenshots and Lighthouse show the CSS look unless the renderer name is overridden.
 - Dark mode: `@custom-variant dark` on the `.dark` class. Read the theme with `useTheme()` and only after hydration (see `Navbar.tsx`), otherwise the first client render disagrees with the server HTML and React keeps the stale attributes.
 - Path alias: `@/*` → `src/*`.
 

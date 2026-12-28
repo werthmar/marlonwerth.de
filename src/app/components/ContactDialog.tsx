@@ -5,9 +5,13 @@ import { useTranslations } from 'next-intl';
 import { Dialog } from '@base-ui/react/dialog';
 import { ArrowRight, X } from 'lucide-react';
 
+import { GlassButton } from '@/components/liquid-glass/glass-button';
+
 interface ContactDialogProps {
-    trigger: React.ReactNode;
-    triggerClassName?: string;
+    /** The label of the glass button that opens the dialog. */
+    children: React.ReactNode;
+    icon?: React.ReactNode;
+    className?: string;
 }
 
 type Status = 'idle' | 'sending' | 'success' | 'error';
@@ -16,8 +20,9 @@ type Status = 'idle' | 'sending' | 'success' | 'error';
 const EMPTY = { name: '', email: '', subject: '', message: '', website: '' };
 
 export default function ContactDialog({
-    trigger,
-    triggerClassName,
+    children,
+    icon,
+    className = '',
 }: ContactDialogProps) {
     const t = useTranslations('contact');
     const [form, setForm] = useState(EMPTY);
@@ -62,8 +67,17 @@ export default function ContactDialog({
                 if (open && status !== 'sending') setStatus('idle');
             }}
         >
-            <Dialog.Trigger className={triggerClassName}>
-                {trigger}
+            <Dialog.Trigger
+                render={
+                    <GlassButton
+                        material="tinted"
+                        size="lg"
+                        icon={icon}
+                        className={`bg-ink text-bg ${className}`}
+                    />
+                }
+            >
+                {children}
             </Dialog.Trigger>
             <Dialog.Portal>
                 <Dialog.Backdrop className="dialog-backdrop fixed inset-0 z-50" />

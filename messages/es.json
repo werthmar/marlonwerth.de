@@ -1,11 +1,10 @@
 {
     "Meta": {
-        "title": "Marlon Werth: diseño de software, desarrollo e integración de IA",
-        "description": "Marlon Werth diseña y construye software desde el primer boceto hasta un sistema en funcionamiento: desarrollo web y de apps, 3D y VR, integración de IA, hosting y documentación."
+        "title": "Marlon Werth: integro IA en software que la gente usa",
+        "description": "Marlon Werth es ingeniero de software e investigador en el DFKI de Osnabrück. Integra IA en software web, móvil y de VR, desde el backend hasta el hosting."
     },
     "Navbar": {
         "skip": "Ir al contenido",
-        "home": "Marlon Werth, volver arriba",
         "services": "Servicios",
         "work": "Proyectos",
         "background": "Trayectoria",
@@ -15,19 +14,51 @@
         "themeToDark": "Cambiar a modo oscuro"
     },
     "Footer": {
-        "tagline": "Software desde el primer boceto hasta un sistema en funcionamiento.",
+        "tagline": "IA integrada en software que la gente usa.",
         "cv": "Descargar CV",
         "imprint": "Aviso legal"
     },
     "HomePage": {
         "hero": {
-            "title": "Diseño y construyo software, de principio a fin.",
-            "lead": "Soy Marlon Werth, ingeniero de software e investigador en el DFKI de Osnabrück. Planifico el sistema con las personas que lo van a usar, diseño la interfaz, escribo el código, lo pongo en producción y lo documento. Donde la IA ayuda, la integro.",
-            "contact": "Contactar",
+            "title": "Integro IA en software que la gente usa.",
+            "lead": "Marlon Werth, ingeniero de software e investigador en el DFKI de Osnabrück. Lo planifico, lo programo y lo mantengo en marcha.",
+            "work": "Ver proyectos",
             "cv": "Descargar CV",
             "imageAlt": "Marlon Werth, retrato de cuerpo entero",
-            "nowLabel": "Actualmente",
-            "nowValue": "Investigador en el DFKI Osnabrück"
+            "lineup": {
+                "secai": "App de calefacción SECAI",
+                "me": "Este soy yo",
+                "tandem": "Tándem de lectura VR",
+                "crai": "Ley de IA de la UE"
+            }
+        },
+        "proof": {
+            "title": "Lo que buscan los equipos y dónde lo he hecho",
+            "ai": {
+                "need": "IA en un producto existente",
+                "where": "SECAI.",
+                "what": "Un backend que conecta una app de calefacción y dispositivos de socios con servicios de IA para reducir el consumo de energía y el coste de la calefacción."
+            },
+            "stack": {
+                "need": "React, Nest.js y bases de datos",
+                "where": "SECAI y Crai.",
+                "what": "Nest.js con PostgreSQL e InfluxDB en uno, Next.js con un backend propio y permisos por roles en el otro."
+            },
+            "ops": {
+                "need": "Del código a un sistema en marcha",
+                "where": "SECAI.",
+                "what": "Docker, Kubernetes en un servidor privado virtual y un pipeline de GitLab que lleva el código del repositorio a la app."
+            },
+            "agents": {
+                "need": "Desarrollo con agentes de IA",
+                "where": "Mi propia forma de trabajar.",
+                "what": "Dirijo agentes de programación de IA en la planificación, la implementación y la revisión. Los tests y las revisiones de código deciden qué se incorpora."
+            },
+            "people": {
+                "need": "Trabajo con quienes lo usan",
+                "where": "Tándem de lectura en VR.",
+                "what": "Probado varias veces con expertos y con niños. Los resultados están publicados en un artículo de investigación."
+            }
         },
         "services": {
             "title": "Del primer boceto a un sistema en funcionamiento",
@@ -101,10 +132,6 @@
                 "title": "CITAH: datos térmicos sintéticos para detectar caídas",
                 "description": "Un proyecto en Godot que genera vídeos sintéticos de cámara térmica para entrenar modelos de detección de caídas. Una persona animada recorre una habitación en 3D y se cae o sigue andando, y un pipeline de shaders propio renderiza la escena como valores de calor. La salida reproduce el sensor real: dos cámaras de 60×40 unidas lado a lado, 165° de campo de visión, unos 25 fps. Cada clip incluye etiquetas que marcan cuándo empieza y termina la caída. Un paso en Python termina las imágenes y las compara con grabaciones reales de referencia, y una pequeña interfaz gráfica configura escenarios y genera clips por lotes."
             },
-            "tandem": {
-                "title": "Tándem de lectura en VR",
-                "description": "Un entrenador de lectura para niños ambientado en el bosque de Caperucita Roja. Los niños leen la historia en voz alta para avanzar, y el reconocimiento de voz comprueba su pronunciación."
-            },
             "video": {
                 "title": "Generador de vídeos",
                 "description": "Una herramienta en Python que escribe una historia corta con Google Gemini, la convierte en voz, sincroniza los subtítulos con el audio, lo monta todo sobre una plantilla de vídeo aleatoria y sube el resultado sin ningún paso manual."
@@ -130,7 +157,20 @@
             "nolte": "Estudios duales, de 2018 a 2021",
             "osna": "Máster en Sistemas de Información Empresarial, de 2021 a 2024",
             "uva": "Semestre en el extranjero en comercio internacional, 2023",
-            "dhbw": "Grado en Sistemas de Información Empresarial, de 2018 a 2021"
+            "dhbw": "Grado en Sistemas de Información Empresarial, de 2018 a 2021",
+            "languages": "Idiomas",
+            "german": {
+                "name": "Alemán",
+                "level": "nativo"
+            },
+            "english": {
+                "name": "Inglés",
+                "level": "fluido"
+            },
+            "spanish": {
+                "name": "Español",
+                "level": "nivel conversacional"
+            }
         },
         "tools": {
             "title": "Con qué trabajo",

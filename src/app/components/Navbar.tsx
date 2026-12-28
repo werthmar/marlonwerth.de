@@ -13,11 +13,48 @@ import { usePathname } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { Mail, Moon, Sun } from 'lucide-react';
 
+import { GlassButton } from '@/components/liquid-glass/glass-button';
+import { GlassLayer } from '@/components/liquid-glass/glass-layer';
+import { GlassTabs } from '@/components/liquid-glass/glass-tabs';
+import { refuseSoftwareWebgl } from '@/lib/softwareWebgl';
 import { setUserLocale } from '@/services/locale';
-import { Locale, defaultLocale, locales } from '@/i18n/config';
+import { Locale, defaultLocale, languages } from '@/i18n/config';
 import ContactDialog from './ContactDialog';
 
+// Runs once in the browser, before any glass mounts.
+refuseSoftwareWebgl();
+
 const noopSubscribe = () => () => {};
+
+const SECTIONS = ['work', 'services', 'background'] as const;
+type Section = (typeof SECTIONS)[number];
+
+/** The section that crosses the middle of the screen, or null between them. */
+function useCurrentSection(enabled: boolean) {
+    const [current, setCurrent] = useState<Section | null>(null);
+
+    useEffect(() => {
+        if (!enabled) return;
+        const observer = new IntersectionObserver(
+            (entries) => {
+                for (const { target, isIntersecting } of entries) {
+                    const id = target.id as Section;
+                    setCurrent((now) =>
+                        isIntersecting ? id : now === id ? null : now
+                    );
+                }
+            },
+            { rootMargin: '-50% 0px -50% 0px' }
+        );
+        for (const id of SECTIONS) {
+            const section = document.getElementById(id);
+            if (section) observer.observe(section);
+        }
+        return () => observer.disconnect();
+    }, [enabled]);
+
+    return enabled ? current : null;
+}
 
 interface NavbarProps {
     initialLocale?: Locale;
@@ -25,9 +62,8 @@ interface NavbarProps {
 
 export default function Navbar({ initialLocale }: NavbarProps) {
     const t = useTranslations('Navbar');
-    const pathname = usePathname();
-    const onHome = pathname === '/';
-    const [scrolled, setScrolled] = useState(false);
+    const onHome = usePathname() === '/';
+    const current = useCurrentSection(onHome);
     const { resolvedTheme, setTheme } = useTheme();
     // The server can't know the theme: render as light until hydrated so the
     // first client render matches the server HTML.
@@ -40,24 +76,13 @@ export default function Navbar({ initialLocale }: NavbarProps) {
     const [locale, setLocale] = useState<Locale>(
         initialLocale ?? defaultLocale
     );
-    const [isPending, startTransition] = useTransition();
-
-    useEffect(() => {
-        const onScroll = () => setScrolled(window.scrollY > 4);
-        onScroll();
-        window.addEventListener('scroll', onScroll, { passive: true });
-        return () => window.removeEventListener('scroll', onScroll);
-    }, []);
-
-    const toggleTheme = () => setTheme(isDark ? 'light' : 'dark');
+    const [, startTransition] = useTransition();
 
     const selectLocale = (next: Locale) => {
         if (next === locale) return;
         setLocale(next);
         startTransition(() => setUserLocale(next));
     };
-
-    const anchor = (id: string) => (onHome ? `#${id}` : `/#${id}`);
 
     // On the home page the name scrolls back to the top. A plain link to "/"
     // would be a same-page navigation that keeps the scroll position.
@@ -72,88 +97,70 @@ export default function Navbar({ initialLocale }: NavbarProps) {
     };
 
     return (
-        <header
-            className="site-header sticky top-0 z-40"
-            data-scrolled={scrolled}
-        >
-            <div className="wrap flex h-16 items-center justify-between gap-3">
-                <Link
-                    href="/"
-                    onClick={toTop}
-                    className="flex min-h-11 items-center rounded-md"
-                >
-                    <span className="text-[1.0625rem] font-semibold tracking-[-0.01em]">
-                        Marlon Werth
-                    </span>
-                </Link>
-
-                <nav
-                    aria-label="Main"
-                    className="hidden items-center gap-7 text-[0.9375rem] lg:flex"
-                >
-                    <a href={anchor('services')} className="link">
-                        {t('services')}
-                    </a>
-                    <a href={anchor('work')} className="link">
-                        {t('work')}
-                    </a>
-                    <a href={anchor('background')} className="link">
-                        {t('background')}
-                    </a>
-                </nav>
-
-                <div className="flex items-center gap-1.5 sm:gap-2">
-                    <div
-                        role="group"
-                        aria-label={t('language')}
-                        aria-busy={isPending}
-                        className="flex rounded-full bg-surface p-1 text-[0.8125rem] font-semibold"
+        <header>
+            {/* The name belongs to the page and scrolls away; the controls float. */}
+            <div className="absolute inset-x-0 top-0 z-30">
+                <div className="wrap flex h-20 items-center">
+                    <Link
+                        href="/"
+                        onClick={toTop}
+                        className="flex min-h-11 items-center text-[1.0625rem] leading-tight font-semibold tracking-[-0.01em] max-xs:w-min"
                     >
-                        {locales.map((code) => (
-                            <button
-                                key={code}
-                                type="button"
-                                lang={code}
-                                aria-pressed={code === locale}
-                                onClick={() => selectLocale(code)}
-                                className="min-h-9 min-w-9 rounded-full px-2 text-muted uppercase transition-colors duration-200 hover:text-ink aria-pressed:bg-bg aria-pressed:text-ink aria-pressed:shadow-[0_1px_2px_rgb(0_0_0/0.12)]"
-                            >
-                                {code}
-                            </button>
-                        ))}
-                    </div>
+                        Marlon Werth
+                    </Link>
+                </div>
+            </div>
 
-                    <button
-                        type="button"
-                        onClick={toggleTheme}
+            <div className="pointer-events-none fixed inset-x-0 top-0 z-40">
+                <div className="wrap relative flex h-20 items-center justify-end gap-2 *:pointer-events-auto">
+                    <nav
+                        aria-label="Main"
+                        data-glass-host=""
+                        className="relative isolate hidden h-12 items-center gap-1 rounded-full bg-white/70 p-1 text-[0.9375rem] font-semibold text-neutral-900 backdrop-blur-md lg:flex xl:absolute xl:left-1/2 xl:-translate-x-1/2 dark:bg-neutral-800/70 dark:text-white"
+                    >
+                        <GlassLayer surface="hybrid" swell={false} />
+                        {SECTIONS.map((id) => (
+                            <a
+                                key={id}
+                                href={onHome ? `#${id}` : `/#${id}`}
+                                aria-current={
+                                    current === id ? 'location' : undefined
+                                }
+                                className="flex h-10 items-center rounded-full px-4 transition-colors duration-200 hover:bg-black/[0.075] aria-[current]:bg-ink aria-[current]:text-bg dark:hover:bg-white/10 dark:aria-[current]:bg-ink"
+                            >
+                                {t(id)}
+                            </a>
+                        ))}
+                    </nav>
+
+                    <GlassTabs
+                        aria-label={t('language')}
+                        size="lg"
+                        className="max-sm:[&>[role=radio]]:px-2.5! max-xs:[&>[role=radio]]:px-1.5!"
+                        value={locale}
+                        onValueChange={selectLocale}
+                        options={languages.map(({ code, label }) => ({
+                            value: code,
+                            label: code.toUpperCase(),
+                            'aria-label': label,
+                        }))}
+                    />
+                    <GlassButton
+                        size="lg"
+                        className="w-12 px-0!"
                         aria-label={
                             isDark ? t('themeToLight') : t('themeToDark')
                         }
-                        className="grid size-11 place-items-center rounded-full text-ink transition-[background-color,transform] duration-200 hover:bg-surface active:scale-95"
+                        onClick={() => setTheme(isDark ? 'light' : 'dark')}
                     >
-                        {isDark ? (
-                            <Sun size={19} strokeWidth={1.75} />
-                        ) : (
-                            <Moon size={19} strokeWidth={1.75} />
-                        )}
-                    </button>
-
+                        {isDark ? <Sun /> : <Moon />}
+                    </GlassButton>
                     <ContactDialog
-                        triggerClassName="btn btn-primary min-h-10! px-3! sm:px-4!"
-                        trigger={
-                            <>
-                                <Mail
-                                    size={17}
-                                    strokeWidth={1.9}
-                                    aria-hidden
-                                    className="sm:hidden"
-                                />
-                                <span className="sr-only sm:not-sr-only">
-                                    {t('contact')}
-                                </span>
-                            </>
-                        }
-                    />
+                        className="max-sm:w-12 max-sm:px-0!"
+                        icon={<Mail className="sm:hidden" />}
+                    >
+                        <span className="max-sm:sr-only">{t('contact')}</span>
+                    </ContactDialog>
                 </div>
             </div>
         </header>

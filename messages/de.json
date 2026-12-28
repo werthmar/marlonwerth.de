@@ -1,33 +1,64 @@
 {
     "Meta": {
-        "title": "Marlon Werth: Softwaredesign, Entwicklung und KI-Integration",
-        "description": "Marlon Werth entwirft und baut Software von der ersten Skizze bis zum laufenden System: Web- und App-Entwicklung, 3D und VR, KI-Integration, Hosting und Dokumentation."
+        "title": "Marlon Werth: Ich baue KI in Software ein, die Menschen nutzen",
+        "description": "Marlon Werth ist Softwareentwickler und Forscher am DFKI in Osnabrück. Er baut KI in Web-, Mobil- und VR-Software ein, vom Backend bis zum Hosting."
     },
     "Navbar": {
         "skip": "Zum Inhalt springen",
-        "home": "Marlon Werth, nach oben",
         "services": "Leistungen",
         "work": "Projekte",
         "background": "Werdegang",
-        "contact": "Kontakt aufnehmen",
+        "contact": "Kontakt",
         "language": "Sprache",
         "themeToLight": "Helles Design einschalten",
         "themeToDark": "Dunkles Design einschalten"
     },
     "Footer": {
-        "tagline": "Software von der ersten Skizze bis zum laufenden System.",
+        "tagline": "KI, eingebaut in Software, die Menschen nutzen.",
         "cv": "Lebenslauf herunterladen",
         "imprint": "Impressum"
     },
     "HomePage": {
         "hero": {
-            "title": "Ich entwerfe und baue Software, von Anfang bis Ende.",
-            "lead": "Ich bin Marlon Werth, Softwareentwickler und Forscher am DFKI in Osnabrück. Ich plane das System mit den Menschen, die es später nutzen, gestalte die Oberfläche, schreibe den Code, betreibe die Anwendung und dokumentiere sie. Wo KI hilft, baue ich sie ein.",
-            "contact": "Kontakt aufnehmen",
-            "cv": "Lebenslauf herunterladen",
+            "title": "Ich baue KI in Software ein, die Menschen nutzen.",
+            "lead": "Marlon Werth, Softwareentwickler und Forscher am DFKI in Osnabrück. Ich plane sie, schreibe sie und betreibe sie.",
+            "work": "Projekte ansehen",
+            "cv": "Lebenslauf",
             "imageAlt": "Marlon Werth, Ganzkörperporträt",
-            "nowLabel": "Aktuell",
-            "nowValue": "Forscher am DFKI Osnabrück"
+            "lineup": {
+                "secai": "SECAI-Heizungs-App",
+                "me": "Das bin ich",
+                "tandem": "VR-Lesetandem",
+                "crai": "Prüfung nach EU AI Act"
+            }
+        },
+        "proof": {
+            "title": "Was Teams suchen und wo ich es gemacht habe",
+            "ai": {
+                "need": "KI in einem bestehenden Produkt",
+                "where": "SECAI.",
+                "what": "Ein Backend, das eine Heizungs-App und Geräte von Partnern mit KI-Diensten verbindet, um Energieverbrauch und Heizkosten zu senken."
+            },
+            "stack": {
+                "need": "React, Nest.js und Datenbanken",
+                "where": "SECAI und Crai.",
+                "what": "Nest.js mit PostgreSQL und InfluxDB im einen Projekt, Next.js mit eigenem Backend und rollenbasierten Rechten im anderen."
+            },
+            "ops": {
+                "need": "Vom Code zum laufenden System",
+                "where": "SECAI.",
+                "what": "Docker, Kubernetes auf einem virtuellen privaten Server und eine GitLab-Pipeline, die den Code vom Repository in die App bringt."
+            },
+            "agents": {
+                "need": "Entwicklung mit KI-Agenten",
+                "where": "Meine eigene Arbeitsweise.",
+                "what": "Ich steuere KI-Coding-Agenten durch Planung, Umsetzung und Review. Tests und Code-Reviews entscheiden, was übernommen wird."
+            },
+            "people": {
+                "need": "Arbeit mit den Menschen, die es nutzen",
+                "where": "VR-Lesetandem.",
+                "what": "Mehrfach mit Fachleuten und mit Kindern getestet. Die Ergebnisse sind in einem Forschungsartikel veröffentlicht."
+            }
         },
         "services": {
             "title": "Von der ersten Skizze bis zum laufenden System",
@@ -101,10 +132,6 @@
                 "title": "CITAH: synthetische Wärmebilddaten für Sturzerkennung",
                 "description": "Ein Godot-Projekt, das synthetische Wärmebildvideos zum Training von Modellen für Sturzerkennung erzeugt. Eine animierte Person läuft durch einen 3D-Raum und stürzt oder geht weiter, und eine eigene Shader-Pipeline rendert die Szene als Wärmewerte. Die Ausgabe entspricht dem echten Sensor: zwei nebeneinander zusammengesetzte 60×40-Kameras, 165° Sichtfeld, etwa 25 fps. Zu jedem Clip gehören Labels, die Beginn und Ende des Sturzes markieren. Ein Python-Schritt bereitet die Bilder nach und vergleicht sie mit echten Referenzaufnahmen, und eine kleine GUI konfiguriert Szenarien und erzeugt Clips in Serie."
             },
-            "tandem": {
-                "title": "VR-Lesetandem",
-                "description": "Ein Lesetrainer für Kinder im Wald aus Rotkäppchen. Die Kinder lesen die Geschichte laut vor, um sie weiterzubringen, und eine Spracherkennung prüft ihre Aussprache."
-            },
             "video": {
                 "title": "Videogenerator",
                 "description": "Ein Python-Tool, das mit Google Gemini eine kurze Geschichte schreibt, sie vertont, Untertitel passend zum Ton setzt, alles über eine zufällige Videovorlage legt und das Ergebnis ohne manuellen Schritt hochlädt."
@@ -130,7 +157,20 @@
             "nolte": "Duales Studium, 2018 bis 2021",
             "osna": "M.Sc. Wirtschaftsinformatik, 2021 bis 2024",
             "uva": "Auslandssemester International Commerce, 2023",
-            "dhbw": "B.Sc. Wirtschaftsinformatik, 2018 bis 2021"
+            "dhbw": "B.Sc. Wirtschaftsinformatik, 2018 bis 2021",
+            "languages": "Sprachen",
+            "german": {
+                "name": "Deutsch",
+                "level": "Muttersprache"
+            },
+            "english": {
+                "name": "Englisch",
+                "level": "fließend"
+            },
+            "spanish": {
+                "name": "Spanisch",
+                "level": "Konversationsniveau"
+            }
         },
         "tools": {
             "title": "Womit ich arbeite",

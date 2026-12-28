@@ -18,6 +18,8 @@ Show that Marlon Werth can take a software project from the first sketch to a ru
 
 ## Positioning
 
+Marlon builds AI into software people use, from the backend to hosting. That is the one thing a recruiter should remember; everything else supports it.
+
 A generalist who covers the whole project: software design, web and app development, 3D/XR, AI integration (including AI-assisted development and synthetic training data), hosting and documentation. Researcher at DFKI Osnabrück.
 
 ## Operating Context

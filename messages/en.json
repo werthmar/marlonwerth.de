@@ -1,33 +1,64 @@
 {
     "Meta": {
-        "title": "Marlon Werth: software design, development and AI integration",
-        "description": "Marlon Werth designs and builds software from the first sketch to a running system: web and app development, 3D and VR, AI integration, hosting and documentation."
+        "title": "Marlon Werth: I build AI into software people use",
+        "description": "Marlon Werth is a software engineer and researcher at DFKI in Osnabrück. He builds AI into web, mobile and VR software, from the backend to hosting."
     },
     "Navbar": {
         "skip": "Skip to content",
-        "home": "Marlon Werth, back to top",
         "services": "Services",
         "work": "Work",
-        "background": "Background",
+        "background": "Experience",
         "contact": "Get in touch",
         "language": "Language",
         "themeToLight": "Switch to light mode",
         "themeToDark": "Switch to dark mode"
     },
     "Footer": {
-        "tagline": "Software from the first sketch to a running system.",
+        "tagline": "AI built into software people use.",
         "cv": "Download CV",
         "imprint": "Imprint"
     },
     "HomePage": {
         "hero": {
-            "title": "I design and build software, start to finish.",
-            "lead": "I'm Marlon Werth, a software engineer and researcher at DFKI in Osnabrück. I plan the system with the people who will use it, design the interface, write the code, run it in production and write the documentation. Where AI helps, I build it in.",
-            "contact": "Get in touch",
+            "title": "I build AI into software people use.",
+            "lead": "Marlon Werth, software engineer and researcher at DFKI in Osnabrück. I plan it, write it and run it.",
+            "work": "See the work",
             "cv": "Download CV",
             "imageAlt": "Marlon Werth, full-length portrait",
-            "nowLabel": "Currently",
-            "nowValue": "Researcher at DFKI Osnabrück"
+            "lineup": {
+                "secai": "SECAI heating app",
+                "me": "That's me",
+                "tandem": "VR reading tandem",
+                "crai": "EU AI Act checks"
+            }
+        },
+        "proof": {
+            "title": "What teams ask for, and where I've done it",
+            "ai": {
+                "need": "AI in an existing product",
+                "where": "SECAI.",
+                "what": "A backend that connects a heating app and partner devices to AI services, to lower energy use and heating costs."
+            },
+            "stack": {
+                "need": "React, Nest.js and databases",
+                "where": "SECAI and Crai.",
+                "what": "Nest.js with PostgreSQL and InfluxDB for one, Next.js with a custom backend and role-based access for the other."
+            },
+            "ops": {
+                "need": "From code to a running system",
+                "where": "SECAI.",
+                "what": "Docker, Kubernetes on a virtual private server, and a GitLab pipeline that takes code from the repository to the app."
+            },
+            "agents": {
+                "need": "Development with AI agents",
+                "where": "My own workflow.",
+                "what": "I direct AI coding agents through planning, implementation and review. Tests and code review decide what gets in."
+            },
+            "people": {
+                "need": "Work with the people who use it",
+                "where": "VR reading tandem.",
+                "what": "Tested several times with experts and with children. The findings are published in a research paper."
+            }
         },
         "services": {
             "title": "From the first sketch to a running system",
@@ -101,10 +132,6 @@
                 "title": "CITAH: synthetic thermal data for fall detection",
                 "description": "A Godot project that generates synthetic thermal camera clips for training fall detection models. An animated person walks through a 3D room and either falls or keeps walking, and a custom shader pipeline renders the scene as heat values. The output matches the real sensor: two 60×40 cameras joined side by side, 165° field of view, about 25 fps. Each clip ships with labels marking when the fall starts and ends. A Python step finishes the images and compares them against real reference footage, and a small GUI configures scenarios and generates clips in batches."
             },
-            "tandem": {
-                "title": "VR reading tandem",
-                "description": "A reading trainer for children set in the forest from Little Red Riding Hood. The children read the story aloud to move it forward, and speech recognition checks their pronunciation."
-            },
             "video": {
                 "title": "Video generator",
                 "description": "A Python tool that writes a short story with Google Gemini, turns it into speech, times captions to the audio, lays everything over a random video template and uploads the result without any manual step."
@@ -123,14 +150,27 @@
             }
         },
         "background": {
-            "title": "Background",
+            "title": "Experience and education",
             "work": "Work",
             "education": "Education",
             "dfki": "Researcher since 2025, research assistant 2022 to 2024",
             "nolte": "Dual study programme, 2018 to 2021",
             "osna": "M.Sc. Business Information Systems, 2021 to 2024",
             "uva": "Semester abroad in international commerce, 2023",
-            "dhbw": "B.Sc. Business Information Systems, 2018 to 2021"
+            "dhbw": "B.Sc. Business Information Systems, 2018 to 2021",
+            "languages": "Languages",
+            "german": {
+                "name": "German",
+                "level": "native"
+            },
+            "english": {
+                "name": "English",
+                "level": "fluent"
+            },
+            "spanish": {
+                "name": "Spanish",
+                "level": "conversational"
+            }
         },
         "tools": {
             "title": "Tools I work with",
