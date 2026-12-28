@@ -65,9 +65,10 @@ CI (`.github/workflows/ci.yml`) runs on pushes to `main` and on PRs: lint, typec
 
 Skills in `.claude/skills/` (vendored copies, update by re-copying from upstream):
 
-- Emil Kowalski design engineering, from `emilkowalski/skills`: `emil-design-eng`, `animate`, `improve-animations`, `review-animations`, `choreograph`, `animation-performance`, `animation-vocabulary`, `find-animation-opportunities`, `remove-animations`, `gestures`, `apple-design`, `mobile-native`, `break-ui`, `prototype`, `pick-ui-library`, `learn-taste`, `ask-sonner`, `animate-expo`, `write-swift`.
-- `impeccable` (`pbakaus/impeccable`): frontend design quality, audits, critique. The optional design hook was not installed.
-- `design-taste-frontend` (`Leonxlnx/taste-skill`): art direction and anti-generic-AI design.
-- `ponytail`, `ponytail-review`, `ponytail-audit`, `ponytail-debt`, `ponytail-gain`, `ponytail-help` (`DietrichGebert/ponytail`): "lazy senior dev" simplicity ladder. Lifecycle hooks were not installed.
+- Emil Kowalski design engineering, from `emilkowalski/skills` (`3ee2f06`): `emil-design-eng`, `improve-animations`, `choreograph`, `animation-vocabulary`, `gestures`, `apple-design`, `mobile-native`, `fix-layout-shift`, `break-ui`, `prototype`, `ui-research`, `pick-ui-library`, `learn-taste`, `ask-emil`, `ask-sonner`, `animate-expo`, `write-swift`. Upstream merged `animate` into `emil-design-eng`, and `review-animations`, `find-animation-opportunities`, `remove-animations` and `animation-performance` into `improve-animations` (`/improve-animations review|find|remove|performance`).
+- `impeccable` 4.13.21 (`pbakaus/impeccable`, `4216d6b`): frontend design quality, audits, critique. Its subagents are in `.claude/agents/impeccable-*.md`. The optional design hook is not installed (`/impeccable hooks on`).
+- `design-taste-frontend` 2.6.0 and `taste-copywriting` (`Leonxlnx/taste-skill`, `033b4aa`): art direction and anti-generic-AI design, plain website copy. This is the compact package built with upstream's `tools/pack.mjs` (1.5 MB, no hook); the full kit is 122 MB.
+- `apple-liquid-glass` (`xenitV1/liquid-glass-skill`, `8cf508b`): Liquid Glass for the web, with `assets/tokens.css` and `assets/refraction.js`. Glass on navigation and controls, never on content cards. Upstream's screenshots and video were left out.
+- `ponytail`, `ponytail-review`, `ponytail-audit`, `ponytail-debt`, `ponytail-gain`, `ponytail-help`, `ponytail-task-to-pr` (`DietrichGebert/ponytail`, `c018488`): "lazy senior dev" simplicity ladder. Lifecycle hooks were not installed.
 - `humanizer` (`blader/humanizer`): strip AI writing tells from copy. Useful for the site's text in `messages/`.
 - `find-skills` (`vercel-labs/skills`): discover and install more skills.
