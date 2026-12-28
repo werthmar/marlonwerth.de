@@ -11,6 +11,8 @@ export default defineConfig([
         '.next/**',
         'node_modules/**',
         '.claude/**',
+        // Vendored byte for byte, see CLAUDE.md
+        'src/components/liquid-glass/**',
         'coverage/**',
         'next-env.d.ts',
     ]),
