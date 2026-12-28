@@ -13,7 +13,7 @@ export default function Impressum() {
     ] as const;
 
     return (
-        <article className="wrap max-w-[46rem] py-16 md:py-24">
+        <article className="wrap max-w-184 py-16 md:py-24">
             <Link
                 href="/"
                 className="link inline-flex min-h-11 items-center gap-1.5 text-[0.9375rem] font-medium"

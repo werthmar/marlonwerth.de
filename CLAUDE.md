@@ -32,7 +32,7 @@ CI (`.github/workflows/ci.yml`) runs on pushes to `main` and on PRs: lint, typec
 ## Stack
 
 - Next.js 16 App Router (see AGENTS.md: read `node_modules/next/dist/docs/` before relying on Next.js APIs from memory), React 19, TypeScript (strict).
-- Tailwind CSS 3 with CSS-variable theming in `src/app/globals.css`; `next-themes` for dark/light mode.
+- Tailwind CSS 4, configured in `src/app/globals.css` (`@theme inline`, no `tailwind.config.ts`), with CSS-variable theming; `next-themes` for dark/light mode.
 - shadcn/ui (`components.json`, style `base-vega`, built on `@base-ui/react`); generated primitives live in `src/app/components/ui/`.
 - `framer-motion` for animation, `react-icons` and `lucide-react` for icons, `embla-carousel-react` for carousels.
 - `next-intl` for i18n, `nodemailer` for the contact form.
@@ -41,8 +41,8 @@ CI (`.github/workflows/ci.yml`) runs on pushes to `main` and on PRs: lint, typec
 
 - **Single page.** Almost all content is in `src/app/page.tsx` (`Home`), built from components in `src/app/components/`. Other routes: `src/app/impressum/page.tsx` (legal notice) and `src/app/api/contact/route.ts` (POST endpoint for the contact form).
 - `src/app/layout.tsx` wraps every page in `ThemeProvider` (next-themes, `class` on `<html>`, storage key `theme`), `NextIntlClientProvider`, `Navbar` (sticky header with language and theme controls) and `Footer`.
-- Visual system: tokens in `src/app/globals.css` and `tailwind.config.ts`, documented in `DESIGN.md`; product context in `PRODUCT.md`. Motion respects `prefers-reduced-motion`.
-- Dark mode: Tailwind `darkMode: 'class'`. Read the theme with `useTheme()` and only after hydration (see `Navbar.tsx`), otherwise the first client render disagrees with the server HTML and React keeps the stale attributes.
+- Visual system: tokens in `src/app/globals.css`, documented in `DESIGN.md`; product context in `PRODUCT.md`. Motion respects `prefers-reduced-motion`.
+- Dark mode: `@custom-variant dark` on the `.dark` class. Read the theme with `useTheme()` and only after hydration (see `Navbar.tsx`), otherwise the first client render disagrees with the server HTML and React keeps the stale attributes.
 - Path alias: `@/*` → `src/*`.
 
 ### Localization
@@ -68,7 +68,7 @@ Skills in `.claude/skills/` (vendored copies, update by re-copying from upstream
 - Emil Kowalski design engineering, from `emilkowalski/skills` (`3ee2f06`): `emil-design-eng`, `improve-animations`, `choreograph`, `animation-vocabulary`, `gestures`, `apple-design`, `mobile-native`, `fix-layout-shift`, `break-ui`, `prototype`, `ui-research`, `pick-ui-library`, `learn-taste`, `ask-emil`, `ask-sonner`, `animate-expo`, `write-swift`. Upstream merged `animate` into `emil-design-eng`, and `review-animations`, `find-animation-opportunities`, `remove-animations` and `animation-performance` into `improve-animations` (`/improve-animations review|find|remove|performance`).
 - `impeccable` 4.13.21 (`pbakaus/impeccable`, `4216d6b`): frontend design quality, audits, critique. Its subagents are in `.claude/agents/impeccable-*.md`. The optional design hook is not installed (`/impeccable hooks on`).
 - `design-taste-frontend` 2.6.0 and `taste-copywriting` (`Leonxlnx/taste-skill`, `033b4aa`): art direction and anti-generic-AI design, plain website copy. This is the compact package built with upstream's `tools/pack.mjs` (1.5 MB, no hook); the full kit is 122 MB.
-- `liquid-glass` (`bilalgursen/liquid-glass`, `64e8148`): installs WebGL2 liquid glass React components as real files, never re-implemented. The components need Tailwind CSS v4 and this project is on v3, so upgrade first. They can also be copied from `src/components/liquid-glass/` in the upstream repo.
+- `liquid-glass` (`bilalgursen/liquid-glass`, `64e8148`): installs WebGL2 liquid glass React components as real files, never re-implemented. They can also be copied from `src/components/liquid-glass/` in the upstream repo.
 - `ponytail`, `ponytail-review`, `ponytail-audit`, `ponytail-debt`, `ponytail-gain`, `ponytail-help`, `ponytail-task-to-pr` (`DietrichGebert/ponytail`, `c018488`): "lazy senior dev" simplicity ladder. Lifecycle hooks were not installed.
 - `humanizer` (`blader/humanizer`): strip AI writing tells from copy. Useful for the site's text in `messages/`.
 - `find-skills` (`vercel-labs/skills`): discover and install more skills.

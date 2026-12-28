@@ -67,10 +67,10 @@ export default function ContactDialog({
             </Dialog.Trigger>
             <Dialog.Portal>
                 <Dialog.Backdrop className="dialog-backdrop fixed inset-0 z-50" />
-                <Dialog.Popup className="dialog-popup fixed left-1/2 top-1/2 z-50 max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-panel bg-bg p-6 text-ink shadow-float outline-none ring-1 ring-line sm:p-8">
+                <Dialog.Popup className="dialog-popup fixed top-1/2 left-1/2 z-50 max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-panel bg-bg p-6 text-ink shadow-float ring-1 ring-line outline-hidden sm:p-8">
                     <div className="mb-6 flex items-start justify-between gap-4">
                         <div>
-                            <Dialog.Title className="h3 !text-[1.625rem] !font-[500] !tracking-[-0.02em]">
+                            <Dialog.Title className="h3 text-[1.625rem]! font-medium! tracking-[-0.02em]!">
                                 {t('title')}
                             </Dialog.Title>
                             <Dialog.Description className="mt-1.5 text-[0.9375rem] text-muted">
@@ -79,7 +79,7 @@ export default function ContactDialog({
                         </div>
                         <Dialog.Close
                             aria-label={t('close')}
-                            className="-mr-2 -mt-1 grid size-11 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-surface hover:text-ink"
+                            className="-mt-1 -mr-2 grid size-11 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-surface hover:text-ink"
                         >
                             <X size={20} strokeWidth={1.75} />
                         </Dialog.Close>

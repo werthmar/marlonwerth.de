@@ -171,7 +171,7 @@ export default function Home() {
             key: 'crai',
             tools: [T.next, T.strapi, T.docker, T.postgres],
             visual: (
-                <div className="flex h-full items-center justify-center bg-white p-12 ring-1 ring-inset ring-line">
+                <div className="flex h-full items-center justify-center bg-white p-12 ring-1 ring-line ring-inset">
                     <Image
                         src="/images/crai-logo-blau-pink.svg"
                         alt={t('featured.crai.imageAlt')}
@@ -336,7 +336,7 @@ export default function Home() {
                         height={1720}
                         priority
                         sizes="(min-width: 1024px) 360px, 60vw"
-                        className="absolute left-1/2 top-[7%] h-[230%] w-auto max-w-none -translate-x-1/2 lg:left-[58%] lg:h-[160%]"
+                        className="absolute top-[7%] left-1/2 h-[230%] w-auto max-w-none -translate-x-1/2 lg:left-[58%] lg:h-[160%]"
                     />
                     <div className="absolute bottom-4 left-4 flex max-w-[calc(100%-2rem)] items-center gap-3 rounded-2xl bg-bg px-4 py-3 ring-1 ring-line sm:bottom-6 sm:left-6">
                         <span
@@ -422,7 +422,7 @@ export default function Home() {
                                 className="grid items-center gap-8 lg:grid-cols-12 lg:gap-6"
                             >
                                 <div
-                                    className={`zoom-frame relative aspect-[4/3] overflow-hidden rounded-panel bg-surface lg:col-span-7 ${
+                                    className={`zoom-frame relative aspect-4/3 overflow-hidden rounded-panel bg-surface lg:col-span-7 ${
                                         i % 2 ? 'lg:order-2 lg:col-start-6' : ''
                                     }`}
                                 >
@@ -437,7 +437,7 @@ export default function Home() {
                                             : 'lg:pl-8'
                                     }`}
                                 >
-                                    <h3 className="text-[1.75rem] font-[500] leading-tight tracking-[-0.022em]">
+                                    <h3 className="text-[1.75rem] leading-tight font-medium tracking-[-0.022em]">
                                         {t(`featured.${key}.title`)}
                                     </h3>
                                     <p className="mt-3 text-muted">
@@ -458,7 +458,7 @@ export default function Home() {
                                             >
                                                 <span
                                                     aria-hidden
-                                                    className="absolute left-0 top-[0.6em] size-1.5 rounded-full bg-ice-ink"
+                                                    className="absolute top-[0.6em] left-0 size-1.5 rounded-full bg-ice-ink"
                                                 />
                                                 {point}
                                             </li>
@@ -517,7 +517,7 @@ export default function Home() {
                                 key={key}
                                 className="grid gap-2 border-t border-line py-6 first:border-t-0 first:pt-0 sm:grid-cols-[5.5rem_1fr] sm:gap-6"
                             >
-                                <span className="pt-1 text-sm tabular-nums text-muted">
+                                <span className="pt-1 text-sm text-muted tabular-nums">
                                     {year}
                                 </span>
                                 <div>
@@ -574,7 +574,7 @@ export default function Home() {
                                                         <ArrowUpRight
                                                             size={15}
                                                             aria-hidden
-                                                            className="text-muted transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                                                            className="text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                                                         />
                                                     </span>
                                                     <span className="block text-[0.9375rem] text-muted">
@@ -638,7 +638,7 @@ export default function Home() {
             <section className="px-3 py-3 sm:px-4 sm:py-4">
                 <div className="rounded-panel bg-ice text-on-ice">
                     <div className="wrap py-20 md:py-28">
-                        <h2 className="max-w-[16ch] text-[clamp(2.75rem,6vw+0.5rem,6rem)] font-[450] leading-[0.98] tracking-[-0.04em]">
+                        <h2 className="max-w-[16ch] text-[clamp(2.75rem,6vw+0.5rem,6rem)] leading-[0.98] font-[450] tracking-[-0.04em]">
                             {t('close.title')}
                         </h2>
                         <p className="mt-6 max-w-[40ch] text-lg opacity-80">

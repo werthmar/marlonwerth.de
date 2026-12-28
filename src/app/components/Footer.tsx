@@ -58,7 +58,7 @@ export default function Footer() {
                         >
                             {t('imprint')}
                         </Link>
-                        <span className="inline-flex min-h-11 items-center tabular-nums text-muted">
+                        <span className="inline-flex min-h-11 items-center text-muted tabular-nums">
                             © {new Date().getFullYear()} Marlon Werth
                         </span>
                     </div>

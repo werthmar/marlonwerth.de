@@ -6,7 +6,7 @@ web
 
 ## Stack
 
-Single page plus an imprint, statically rendered, one contact API route. Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 3 with CSS-variable tokens, next-intl (en, de, es; locale from a cookie, no locale in the URL), framer-motion available.
+Single page plus an imprint, statically rendered, one contact API route. Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4 with CSS-variable tokens, next-intl (en, de, es; locale from a cookie, no locale in the URL), framer-motion available.
 
 ## Users
 

@@ -1,6 +1,30 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Only scan src/, so class names in docs and skills don't end up in the CSS. */
+@import 'tailwindcss' source('../');
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+    --color-bg: var(--bg);
+    --color-surface: var(--surface);
+    --color-surface-2: var(--surface-2);
+    --color-ink: var(--ink);
+    --color-muted: var(--muted);
+    --color-line: var(--line);
+    --color-ice: var(--ice);
+    --color-ice-ink: var(--ice-ink);
+    --color-on-ice: var(--on-ice);
+
+    /* shadcn primitives */
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-border: var(--border);
+
+    --radius-panel: 1.25rem;
+    --shadow-float: var(--float);
+
+    --breakpoint-xs: 23.4375rem;
+}
 
 /*
  * Workbench design tokens. See DESIGN.md for the reasoning.
@@ -17,8 +41,7 @@
     --ice-ink: #0b5b94;
     --on-ice: #0b2236;
     --header: rgb(255 255 255 / 0.72);
-    --shadow-float:
-        0 1px 2px rgb(0 0 0 / 0.05), 0 16px 40px -16px rgb(0 0 0 / 0.22);
+    --float: 0 1px 2px rgb(0 0 0 / 0.05), 0 16px 40px -16px rgb(0 0 0 / 0.22);
 
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -44,8 +67,7 @@
     --ice-ink: #9fd4ff;
     --on-ice: #0b2236;
     --header: rgb(15 17 16 / 0.72);
-    --shadow-float:
-        0 1px 2px rgb(0 0 0 / 0.4), 0 16px 40px -16px rgb(0 0 0 / 0.7);
+    --float: 0 1px 2px rgb(0 0 0 / 0.4), 0 16px 40px -16px rgb(0 0 0 / 0.7);
 
     color-scheme: dark;
 }
@@ -74,6 +96,11 @@
         transition:
             background-color 240ms var(--ease-out),
             color 240ms var(--ease-out);
+    }
+
+    /* Tailwind 4 dropped the pointer cursor on buttons. */
+    button:not(:disabled) {
+        cursor: pointer;
     }
 
     h1,
@@ -347,7 +374,7 @@
     .dialog-popup[data-starting-style],
     .dialog-popup[data-ending-style] {
         opacity: 0;
-        transform: translate(-50%, -50%) scale(0.96);
+        transform: scale(0.96);
     }
 
     .field {

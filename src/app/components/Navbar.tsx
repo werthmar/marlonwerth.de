@@ -116,7 +116,7 @@ export default function Navbar({ initialLocale }: NavbarProps) {
                                 lang={code}
                                 aria-pressed={code === locale}
                                 onClick={() => selectLocale(code)}
-                                className="min-h-9 min-w-9 rounded-full px-2 uppercase text-muted transition-colors duration-200 hover:text-ink aria-pressed:bg-bg aria-pressed:text-ink aria-pressed:shadow-[0_1px_2px_rgb(0_0_0/0.12)]"
+                                className="min-h-9 min-w-9 rounded-full px-2 text-muted uppercase transition-colors duration-200 hover:text-ink aria-pressed:bg-bg aria-pressed:text-ink aria-pressed:shadow-[0_1px_2px_rgb(0_0_0/0.12)]"
                             >
                                 {code}
                             </button>
@@ -139,7 +139,7 @@ export default function Navbar({ initialLocale }: NavbarProps) {
                     </button>
 
                     <ContactDialog
-                        triggerClassName="btn btn-primary !min-h-10 !px-3 sm:!px-4"
+                        triggerClassName="btn btn-primary min-h-10! px-3! sm:px-4!"
                         trigger={
                             <>
                                 <Mail
