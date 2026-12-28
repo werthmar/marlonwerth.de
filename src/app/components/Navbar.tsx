@@ -11,11 +11,17 @@ import {
 import { useTheme } from 'next-themes';
 import { usePathname } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { Mail, Moon, Sun } from 'lucide-react';
+import { Globe, Mail, Moon, Sun } from 'lucide-react';
 
 import { GlassButton } from '@/components/liquid-glass/glass-button';
 import { GlassLayer } from '@/components/liquid-glass/glass-layer';
-import { GlassTabs } from '@/components/liquid-glass/glass-tabs';
+import {
+    GlassMenu,
+    GlassMenuContent,
+    GlassMenuRadioGroup,
+    GlassMenuRadioItem,
+    GlassMenuTrigger,
+} from '@/components/liquid-glass/glass-menu';
 import { refuseSoftwareWebgl } from '@/lib/softwareWebgl';
 import { setUserLocale } from '@/services/locale';
 import { Locale, defaultLocale, languages } from '@/i18n/config';
@@ -56,13 +62,36 @@ function useCurrentSection(enabled: boolean) {
     return enabled ? current : null;
 }
 
+/** Whether a section that is black in both themes lies behind the controls. */
+function useOverBlack(pathname: string) {
+    const [over, setOver] = useState(false);
+
+    useEffect(() => {
+        const section = document.querySelector('main section.dark');
+        if (!section) return;
+        const observer = new IntersectionObserver(
+            ([entry]) => setOver(entry.isIntersecting),
+            { rootMargin: '0px 0px -95% 0px' }
+        );
+        observer.observe(section);
+        return () => {
+            observer.disconnect();
+            setOver(false);
+        };
+    }, [pathname]);
+
+    return over;
+}
+
 interface NavbarProps {
     initialLocale?: Locale;
 }
 
 export default function Navbar({ initialLocale }: NavbarProps) {
     const t = useTranslations('Navbar');
-    const onHome = usePathname() === '/';
+    const pathname = usePathname();
+    const onHome = pathname === '/';
+    const overBlack = useOverBlack(pathname);
     const current = useCurrentSection(onHome);
     const { resolvedTheme, setTheme } = useTheme();
     // The server can't know the theme: render as light until hydrated so the
@@ -111,7 +140,13 @@ export default function Navbar({ initialLocale }: NavbarProps) {
                 </div>
             </div>
 
-            <div className="pointer-events-none fixed inset-x-0 top-0 z-40">
+            {/* The glass takes its tone from the nearest painted ground, so over the
+                black section it gets one that is too faint to see. A changed
+                data-theme makes it read its colours again. */}
+            <div
+                data-theme={overBlack ? 'dark' : undefined}
+                className={`pointer-events-none fixed inset-x-0 top-0 z-40 ${overBlack ? 'dark bg-black/1 text-ink' : ''}`}
+            >
                 <div className="wrap relative flex h-20 items-center justify-end gap-2 *:pointer-events-auto">
                     <nav
                         aria-label="Main"
@@ -133,18 +168,34 @@ export default function Navbar({ initialLocale }: NavbarProps) {
                         ))}
                     </nav>
 
-                    <GlassTabs
-                        aria-label={t('language')}
-                        size="lg"
-                        className="max-sm:[&>[role=radio]]:px-2.5! max-xs:[&>[role=radio]]:px-1.5!"
-                        value={locale}
-                        onValueChange={selectLocale}
-                        options={languages.map(({ code, label }) => ({
-                            value: code,
-                            label: code.toUpperCase(),
-                            'aria-label': label,
-                        }))}
-                    />
+                    <GlassMenu>
+                        <GlassMenuTrigger
+                            aria-label={`${t('language')}: ${locale.toUpperCase()}`}
+                            className="px-4 font-semibold!"
+                        >
+                            <Globe aria-hidden />
+                            {locale.toUpperCase()}
+                        </GlassMenuTrigger>
+                        <GlassMenuContent align="end">
+                            <GlassMenuRadioGroup
+                                value={locale}
+                                onValueChange={(next) =>
+                                    selectLocale(next as Locale)
+                                }
+                            >
+                                {languages.map(({ code, label }) => (
+                                    <GlassMenuRadioItem
+                                        key={code}
+                                        value={code}
+                                        lang={code}
+                                        closeOnSelect
+                                    >
+                                        {label}
+                                    </GlassMenuRadioItem>
+                                ))}
+                            </GlassMenuRadioGroup>
+                        </GlassMenuContent>
+                    </GlassMenu>
                     <GlassButton
                         size="lg"
                         className="w-12 px-0!"

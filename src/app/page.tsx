@@ -339,11 +339,11 @@ export default function Home() {
     return (
         <>
             {/* Hero: Marlon and his projects, standing on one floor */}
-            <section className="overflow-clip bg-sky text-on-sky lg:flex lg:min-h-svh lg:flex-col">
+            <section className="overflow-clip bg-surface lg:flex lg:min-h-svh lg:flex-col">
                 <div className="wrap grid gap-5 pt-24 lg:grid-cols-12 lg:items-end lg:gap-6 lg:pt-28">
                     <h1 className="display lg:col-span-8">{t('hero.title')}</h1>
                     <div className="lg:col-span-4">
-                        <p className="max-w-[42ch] text-left text-[1.0625rem] text-pretty hyphens-none text-on-sky/85 lg:text-lg">
+                        <p className="max-w-[42ch] text-left text-[1.0625rem] text-pretty hyphens-none text-muted lg:text-lg">
                             {t('hero.lead')}
                         </p>
                         <div className="mt-6 flex flex-wrap gap-2">
@@ -397,7 +397,7 @@ export default function Home() {
             </section>
 
             {/* What the job ads ask for, each with the project that shows it */}
-            <section className="py-20 md:py-28">
+            <section className="dark bg-bg py-20 text-ink md:py-28">
                 <div className="wrap">
                     <h2 className="h2 max-w-[18ch]">{t('proof.title')}</h2>
                     <dl className="mt-10 md:mt-14">
@@ -471,7 +471,7 @@ export default function Home() {
                                             >
                                                 <span
                                                     aria-hidden
-                                                    className="absolute top-[0.6em] left-0 size-1.5 rounded-full bg-ice-ink"
+                                                    className="absolute top-[0.6em] left-0 size-1.5 rounded-full bg-ink"
                                                 />
                                                 {point}
                                             </li>
@@ -682,7 +682,7 @@ export default function Home() {
                                             ) : (
                                                 <span
                                                     aria-hidden
-                                                    className="mx-[5px] size-2 shrink-0 rounded-full bg-ice-ink"
+                                                    className="mx-[5px] size-2 shrink-0 rounded-full bg-ink"
                                                 />
                                             )}
                                             {tool.name}
@@ -697,7 +697,7 @@ export default function Home() {
 
             {/* Close */}
             <section className="px-3 py-3 sm:px-4 sm:py-4">
-                <div className="rounded-panel bg-ice text-on-ice">
+                <div className="rounded-panel bg-ink text-bg">
                     <div className="wrap py-20 md:py-28">
                         <h2 className="max-w-[16ch] text-[clamp(2.75rem,6vw+0.5rem,6rem)] leading-[0.98] font-[450] tracking-[-0.04em]">
                             {t('close.title')}
@@ -708,7 +708,7 @@ export default function Home() {
                         <div className="mt-9">
                             <ContactDialog
                                 icon={<ArrowRight aria-hidden />}
-                                className="bg-on-ice! text-ice!"
+                                className="bg-bg! text-ink!"
                             >
                                 {t('close.button')}
                             </ContactDialog>

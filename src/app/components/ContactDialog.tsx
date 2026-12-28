@@ -102,7 +102,7 @@ export default function ContactDialog({
                     {status === 'success' ? (
                         <p
                             role="status"
-                            className="rounded-xl bg-ice px-4 py-3.5 text-on-ice"
+                            className="rounded-xl bg-surface px-4 py-3.5"
                         >
                             {t('successMessage')}
                         </p>

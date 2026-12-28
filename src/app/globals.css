@@ -10,11 +10,6 @@
     --color-ink: var(--ink);
     --color-muted: var(--muted);
     --color-line: var(--line);
-    --color-ice: var(--ice);
-    --color-ice-ink: var(--ice-ink);
-    --color-on-ice: var(--on-ice);
-    --color-sky: var(--sky);
-    --color-on-sky: var(--on-sky);
 
     /* shadcn primitives */
     --color-background: var(--background);
@@ -34,17 +29,11 @@
  */
 :root {
     --bg: #ffffff;
-    --surface: #f3f3f3;
-    --surface-2: #e9eaea;
-    --ink: #232323;
-    --muted: #5c5f5d;
-    --line: #e2e3e2;
-    --ice: #cbe8ff;
-    --ice-ink: #0b5b94;
-    --on-ice: #0b2236;
-    --sky: #cbe8ff;
-    --floor: #b3daf8;
-    --on-sky: #0b2236;
+    --surface: #f5f5f7;
+    --surface-2: #e8e8ed;
+    --ink: #1d1d1f;
+    --muted: #6e6e73;
+    --line: #d2d2d7;
     --float: 0 1px 2px rgb(0 0 0 / 0.05), 0 16px 40px -16px rgb(0 0 0 / 0.22);
 
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -61,18 +50,12 @@
 }
 
 .dark {
-    --bg: #0f1110;
-    --surface: #181b19;
-    --surface-2: #222624;
-    --ink: #ececec;
-    --muted: #a3a8a5;
-    --line: #2a2e2b;
-    --ice: #bfe2ff;
-    --ice-ink: #9fd4ff;
-    --on-ice: #0b2236;
-    --sky: #14344d;
-    --floor: #1d4666;
-    --on-sky: #eaf5ff;
+    --bg: #000000;
+    --surface: #161617;
+    --surface-2: #2c2c2e;
+    --ink: #f5f5f7;
+    --muted: #a1a1a6;
+    --line: #333336;
     --float: 0 1px 2px rgb(0 0 0 / 0.4), 0 16px 40px -16px rgb(0 0 0 / 0.7);
 
     color-scheme: dark;
@@ -139,26 +122,26 @@
         }
     }
 
-    /* The glass controls bring a blue focus ring that is too pale on ice. */
+    /* The glass controls bring a blue focus ring; the page's is ink. */
     [data-glass-host]:focus-visible,
     [data-glass-host] :focus-visible {
-        --tw-ring-color: var(--ice-ink) !important;
+        --tw-ring-color: var(--ink) !important;
     }
 
     ::selection {
-        background: var(--ice);
-        color: var(--on-ice);
+        background: var(--ink);
+        color: var(--bg);
     }
 
     :focus-visible {
-        outline: 2px solid var(--ice-ink);
+        outline: 2px solid var(--ink);
         outline-offset: 3px;
         border-radius: 6px;
     }
 
     input,
     textarea {
-        caret-color: var(--ice-ink);
+        caret-color: var(--ink);
     }
 
     * {
@@ -243,7 +226,7 @@
 
     @media (hover: hover) and (pointer: fine) {
         .btn-primary:hover {
-            background: color-mix(in srgb, var(--ink) 86%, var(--ice));
+            background: color-mix(in srgb, var(--ink) 86%, var(--bg));
         }
 
         .btn:hover .btn-arrow {
@@ -286,8 +269,8 @@
     .lineup {
         --h: 18.25rem;
         --caption: 2.75rem;
-        background: linear-gradient(var(--floor), var(--floor)) bottom / 100%
-            calc(var(--caption) + 2.25rem) no-repeat;
+        background: linear-gradient(var(--surface-2), var(--surface-2)) bottom /
+            100% calc(var(--caption) + 2.25rem) no-repeat;
     }
 
     .lineup ul {
@@ -330,13 +313,13 @@
 
     [data-figure='secai'] img,
     [data-figure='me'] img {
-        filter: drop-shadow(0 1rem 0.75rem rgb(11 34 54 / 0.22));
+        filter: drop-shadow(0 1rem 0.75rem rgb(0 0 0 / 0.22));
     }
 
     [data-figure='tandem'] img,
     .lineup-card {
         border-radius: 1.125rem;
-        box-shadow: 0 1.25rem 1.875rem -0.875rem rgb(11 34 54 / 0.45);
+        box-shadow: 0 1.25rem 1.875rem -0.875rem rgb(0 0 0 / 0.45);
     }
 
     .lineup-card {
@@ -464,8 +447,8 @@
 
     .field:focus {
         outline: none;
-        border-color: var(--ice-ink);
-        box-shadow: 0 0 0 3px color-mix(in srgb, var(--ice) 55%, transparent);
+        border-color: var(--ink);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink) 18%, transparent);
     }
 }
 

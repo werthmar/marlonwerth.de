@@ -5,27 +5,22 @@ mode: experience
 
 # Design system: Workbench
 
-One thing to remember: Marlon builds AI into software people use. The first screen is a lineup, Marlon and his projects standing on one floor on an ice-blue field. Below it the page reads like a well-kept spec sheet: white paper, near-black ink, and the work itself shown large. Calm and precise, with the confidence of someone who ships.
+One thing to remember: Marlon builds AI into software people use. The first screen is a lineup, Marlon and his projects standing on one floor. Below it the page reads like a well-kept spec sheet: white paper, near-black ink, and the work itself shown large. Calm and precise, with the confidence of someone who ships.
 
 Scene: a recruiter on a laptop in daylight, flipping between this page and a CV PDF. Light is the default; dark is a full equal theme for evening reading.
 
-## Colour (strategy: restrained ground, one committed field)
+## Colour (strategy: black and white, colour only from the work)
 
-| Token       | Light     | Dark      | Role                                            |
-| ----------- | --------- | --------- | ----------------------------------------------- |
-| `--bg`      | `#ffffff` | `#0f1110` | page ground                                     |
-| `--surface` | `#f3f3f3` | `#181b19` | alternating section ground, panels              |
-| `--ink`     | `#232323` | `#ececec` | text                                            |
-| `--muted`   | `#5c5f5d` | `#a3a8a5` | secondary text (AA on bg and surface)           |
-| `--line`    | `#e2e3e2` | `#2a2e2b` | hairlines                                       |
-| `--ice`     | `#cbe8ff` | `#bfe2ff` | the committed field: closing section, selection |
-| `--ice-ink` | `#0b5b94` | `#9fd4ff` | ice blue as text, icon or focus ring (AA)       |
-| `--on-ice`  | `#0b2236` | `#0b2236` | text on the ice field                           |
-| `--sky`     | `#cbe8ff` | `#14344d` | first screen ground                             |
-| `--floor`   | `#b3daf8` | `#1d4666` | the floor the lineup stands on                  |
-| `--on-sky`  | `#0b2236` | `#eaf5ff` | text on the first screen                        |
+| Token         | Light     | Dark      | Role                                             |
+| ------------- | --------- | --------- | ------------------------------------------------ |
+| `--bg`        | `#ffffff` | `#000000` | page ground                                      |
+| `--surface`   | `#f5f5f7` | `#161617` | first screen, alternating sections, panels       |
+| `--surface-2` | `#e8e8ed` | `#2c2c2e` | the lineup's floor, hover                        |
+| `--ink`       | `#1d1d1f` | `#f5f5f7` | text, primary buttons, focus ring, closing panel |
+| `--muted`     | `#6e6e73` | `#a1a1a6` | secondary text (AA on bg and surface)            |
+| `--line`      | `#d2d2d7` | `#333336` | hairlines                                        |
 
-No violet anywhere. Brand icons keep their own colours.
+The section after the first screen is black in both themes (class `dark` on the section), and the floating controls switch to dark glass over it. The closing panel is ink with the page colour as text, so it inverts with the theme. There is no accent colour: project pictures, logos and tool icons bring the only colour.
 
 ## Type
 
@@ -51,4 +46,4 @@ Radius scale: 10px controls, 20px panels, full pills for primary buttons. Flat b
 
 ## Chrome
 
-Navigation and buttons are liquid glass (`src/components/liquid-glass/`, surface `hybrid`; the primary action is `tinted` in ink). Glass is never used for panels, cards or the dialog. The controls float over the page without a bar, 48px tall, 8px apart. The link of the current section is filled with ink. Selection, caret, focus ring and scrollbar are themed from the palette.
+Navigation and buttons are liquid glass (`src/components/liquid-glass/`, surface `hybrid`; the primary action is `tinted` in ink). Glass is never used for panels, cards or the dialog. The controls float over the page without a bar, 48px tall, 8px apart. The language is a glass menu that shows the current code. The link of the current section is filled with ink. Selection, caret, focus ring and scrollbar are themed from the palette.
